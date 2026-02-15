@@ -1,0 +1,4 @@
+@echo off
+echo Starting Chart AI Assistant Backend...
+cd backend
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8001
