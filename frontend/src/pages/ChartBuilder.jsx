@@ -701,7 +701,7 @@ export default function ChartBuilder() {
       {/* Horizontal Collapsible Sections */}
       <div className="card">
         {/* Series Groups Section */}
-        <div style={{ borderBottom: '1px solid #e8e8e8', marginBottom: 10 }}>
+        <div style={{ border: '2px solid #91d5ff', borderRadius: '8px', padding: '10px', marginBottom: 10 }}>
           <div 
             onClick={() => toggleSection('series')}
             style={{ 
@@ -863,7 +863,7 @@ export default function ChartBuilder() {
         </div>
 
         {/* Chart Settings Section */}
-        <div style={{ borderBottom: '1px solid #e8e8e8', marginBottom: 10 }}>
+        <div style={{ border: '2px solid #adc6ff', borderRadius: '8px', padding: '10px', marginBottom: 10 }}>
           <div 
             onClick={() => toggleSection('chart')}
             style={{ 
@@ -959,141 +959,144 @@ export default function ChartBuilder() {
           )}
         </div>
 
-        {/* Legend Settings Section */}
-        <div style={{ borderBottom: '1px solid #e8e8e8', marginBottom: 10 }}>
-          <div 
-            onClick={() => toggleSection('legend')}
-            style={{ 
-              cursor: 'pointer', 
-              padding: '12px 16px', 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center',
-              background: 'linear-gradient(135deg, #fff7e6 0%, #ffd591 100%)',
-              borderRadius: '6px',
-              marginBottom: openSections.legend ? 10 : 0,
-              border: '1px solid #ffa940'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontSize: 20 }}>🏷️</span>
-              <h3 style={{ margin: 0, color: '#ad6800' }}>3. Legend Settings</h3>
+        {/* Legend and Axes Settings Row */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 10 }}>
+          {/* Legend Settings Section */}
+          <div style={{ border: '2px solid #ffa940', borderRadius: '8px', padding: '10px' }}>
+            <div 
+              onClick={() => toggleSection('legend')}
+              style={{ 
+                cursor: 'pointer', 
+                padding: '12px 16px', 
+                display: 'flex', 
+                justifyContent: 'space-between', 
+                alignItems: 'center',
+                background: 'linear-gradient(135deg, #fff7e6 0%, #ffd591 100%)',
+                borderRadius: '6px',
+                marginBottom: openSections.legend ? 10 : 0,
+                border: '1px solid #ffa940'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span style={{ fontSize: 20 }}>🏷️</span>
+                <h3 style={{ margin: 0, color: '#ad6800' }}>3. Legend Settings</h3>
+              </div>
+              <span style={{ color: '#ad6800', fontSize: 18 }}>{openSections.legend ? '▼' : '▶'}</span>
             </div>
-            <span style={{ color: '#ad6800', fontSize: 18 }}>{openSections.legend ? '▼' : '▶'}</span>
-          </div>
-          {openSections.legend && (
-            <div style={{ padding: '10px 0 20px' }}>
-              <div style={{ display: 'flex', gap: 15, marginBottom: 15, alignItems: 'center', padding: 10, background: '#f5f5f5', borderRadius: 4 }}>
-                <label style={{ fontSize: 13, fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <input 
-                    type="checkbox" 
-                    checked={legendSettings.floating}
-                    onChange={e => setLegendSettings({...legendSettings, floating: e.target.checked})}
-                  />
-                  🎯 Floating Draggable Legend
-                </label>
-                <span style={{ fontSize: 11, color: '#666' }}>
-                  {legendSettings.floating ? '✓ Drag the blue legend panel anywhere on the chart!' : 'Legend fixed at selected position'}
-                </span>
-              </div>
-              <div style={{ marginBottom: 15, padding: 8, background: '#e6f7ff', borderRadius: 4, border: '1px solid #91d5ff', fontSize: 12, color: '#0050b3' }}>
-                💡 <strong>Tip:</strong> When floating legend is enabled, a draggable legend panel appears on the chart. Click and drag it anywhere!
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 15 }}>
-                {!legendSettings.floating && (
+            {openSections.legend && (
+              <div style={{ padding: '10px 0 20px' }}>
+                <div style={{ display: 'flex', gap: 15, marginBottom: 15, alignItems: 'center', padding: 10, background: '#f5f5f5', borderRadius: 4 }}>
+                  <label style={{ fontSize: 13, fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <input 
+                      type="checkbox" 
+                      checked={legendSettings.floating}
+                      onChange={e => setLegendSettings({...legendSettings, floating: e.target.checked})}
+                    />
+                    🎯 Floating Draggable Legend
+                  </label>
+                  <span style={{ fontSize: 11, color: '#666' }}>
+                    {legendSettings.floating ? '✓ Drag the blue legend panel anywhere on the chart!' : 'Legend fixed at selected position'}
+                  </span>
+                </div>
+                <div style={{ marginBottom: 15, padding: 8, background: '#e6f7ff', borderRadius: 4, border: '1px solid #91d5ff', fontSize: 12, color: '#0050b3' }}>
+                  💡 <strong>Tip:</strong> When floating legend is enabled, a draggable legend panel appears on the chart. Click and drag it anywhere!
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 15 }}>
+                  {!legendSettings.floating && (
+                    <div>
+                      <label style={{ fontSize: 13, fontWeight: 'bold' }}>Position</label>
+                      <select className="input" value={legendSettings.position} onChange={e => setLegendSettings({...legendSettings, position: e.target.value})}>
+                        <option value="top">Top</option>
+                        <option value="bottom">Bottom</option>
+                        <option value="left">Left</option>
+                        <option value="right">Right</option>
+                      </select>
+                    </div>
+                  )}
                   <div>
-                    <label style={{ fontSize: 13, fontWeight: 'bold' }}>Position</label>
-                    <select className="input" value={legendSettings.position} onChange={e => setLegendSettings({...legendSettings, position: e.target.value})}>
-                      <option value="top">Top</option>
-                      <option value="bottom">Bottom</option>
-                      <option value="left">Left</option>
-                      <option value="right">Right</option>
-                    </select>
+                    <label style={{ fontSize: 13, fontWeight: 'bold' }}>Font Size</label>
+                    <input 
+                      type="number" 
+                      className="input" 
+                      value={legendSettings.fontSize}
+                      onChange={e => setLegendSettings({...legendSettings, fontSize: parseInt(e.target.value)})}
+                    />
                   </div>
-                )}
+                  <div>
+                    <label style={{ fontSize: 13, fontWeight: 'bold' }}>Show Legend</label>
+                    <input 
+                      type="checkbox" 
+                      checked={legendSettings.show}
+                      onChange={e => setLegendSettings({...legendSettings, show: e.target.checked})}
+                      style={{ marginTop: 10 }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Axes Settings Section */}
+          <div style={{ border: '2px solid #95de64', borderRadius: '8px', padding: '10px' }}>
+            <div 
+              onClick={() => toggleSection('axes')}
+              style={{ 
+                cursor: 'pointer', 
+                padding: '12px 16px', 
+                display: 'flex', 
+                justifyContent: 'space-between', 
+                alignItems: 'center',
+                background: 'linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%)',
+                borderRadius: '6px',
+                marginBottom: openSections.axes ? 10 : 0,
+                border: '1px solid #95de64'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span style={{ fontSize: 20 }}>📊</span>
+                <h3 style={{ margin: 0, color: '#389e0d' }}>4. Axis Settings</h3>
+              </div>
+              <span style={{ color: '#389e0d', fontSize: 18 }}>{openSections.axes ? '▼' : '▶'}</span>
+            </div>
+            {openSections.axes && (
+              <div style={{ padding: '10px 0 20px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 15 }}>
+                <div>
+                  <label style={{ fontSize: 13, fontWeight: 'bold' }}>X-Axis Label</label>
+                  <input 
+                    className="input" 
+                    value={axesSettings.xLabel}
+                    onChange={e => setAxesSettings({...axesSettings, xLabel: e.target.value})}
+                  />
+                </div>
+                <div>
+                  <label style={{ fontSize: 13, fontWeight: 'bold' }}>Y-Axis Label</label>
+                  <input 
+                    className="input" 
+                    value={axesSettings.yLabel}
+                    onChange={e => setAxesSettings({...axesSettings, yLabel: e.target.value})}
+                  />
+                </div>
                 <div>
                   <label style={{ fontSize: 13, fontWeight: 'bold' }}>Font Size</label>
                   <input 
                     type="number" 
                     className="input" 
-                    value={legendSettings.fontSize}
-                    onChange={e => setLegendSettings({...legendSettings, fontSize: parseInt(e.target.value)})}
+                    value={axesSettings.fontSize}
+                    onChange={e => setAxesSettings({...axesSettings, fontSize: parseInt(e.target.value)})}
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: 13, fontWeight: 'bold' }}>Show Legend</label>
+                  <label style={{ fontSize: 13, fontWeight: 'bold' }}>Show Grid</label>
                   <input 
                     type="checkbox" 
-                    checked={legendSettings.show}
-                    onChange={e => setLegendSettings({...legendSettings, show: e.target.checked})}
+                    checked={axesSettings.showGrid}
+                    onChange={e => setAxesSettings({...axesSettings, showGrid: e.target.checked})}
                     style={{ marginTop: 10 }}
                   />
                 </div>
               </div>
-            </div>
-          )}
-        </div>
-
-        {/* Axes Settings Section */}
-        <div style={{ marginBottom: 10 }}>
-          <div 
-            onClick={() => toggleSection('axes')}
-            style={{ 
-              cursor: 'pointer', 
-              padding: '12px 16px', 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center',
-              background: 'linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%)',
-              borderRadius: '6px',
-              marginBottom: openSections.axes ? 10 : 0,
-              border: '1px solid #95de64'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontSize: 20 }}>📊</span>
-              <h3 style={{ margin: 0, color: '#389e0d' }}>4. Axis Settings</h3>
-            </div>
-            <span style={{ color: '#389e0d', fontSize: 18 }}>{openSections.axes ? '▼' : '▶'}</span>
+            )}
           </div>
-          {openSections.axes && (
-            <div style={{ padding: '10px 0 20px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 15 }}>
-              <div>
-                <label style={{ fontSize: 13, fontWeight: 'bold' }}>X-Axis Label</label>
-                <input 
-                  className="input" 
-                  value={axesSettings.xLabel}
-                  onChange={e => setAxesSettings({...axesSettings, xLabel: e.target.value})}
-                />
-              </div>
-              <div>
-                <label style={{ fontSize: 13, fontWeight: 'bold' }}>Y-Axis Label</label>
-                <input 
-                  className="input" 
-                  value={axesSettings.yLabel}
-                  onChange={e => setAxesSettings({...axesSettings, yLabel: e.target.value})}
-                />
-              </div>
-              <div>
-                <label style={{ fontSize: 13, fontWeight: 'bold' }}>Font Size</label>
-                <input 
-                  type="number" 
-                  className="input" 
-                  value={axesSettings.fontSize}
-                  onChange={e => setAxesSettings({...axesSettings, fontSize: parseInt(e.target.value)})}
-                />
-              </div>
-              <div>
-                <label style={{ fontSize: 13, fontWeight: 'bold' }}>Show Grid</label>
-                <input 
-                  type="checkbox" 
-                  checked={axesSettings.showGrid}
-                  onChange={e => setAxesSettings({...axesSettings, showGrid: e.target.checked})}
-                  style={{ marginTop: 10 }}
-                />
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Action Buttons */}

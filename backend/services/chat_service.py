@@ -35,6 +35,7 @@ def chat_about_chart(dataset_id, chart_data, annotations, executive_summary, use
     is_help_request = any(kw in user_lower for kw in ['how to', 'help', 'tutorial', 'guide', 'explain', 'what is', 'how do'])
     is_data_selection = any(kw in user_lower for kw in ['select data', 'choose data', 'which indicator', 'what data', 'pick data'])
     is_chart_type = any(kw in user_lower for kw in ['chart type', 'visualization type', 'graph type', 'line or bar', 'best chart'])
+    is_date_range_request = any(kw in user_lower for kw in ['time period', 'date range', 'change period', 'adjust period', 'show data from', 'filter by date', 'last year', 'last month', 'recent data', 'historical data', 'change time', 'update period'])
     
     # Build context for LLM based on request type
     if is_help_request:
@@ -52,6 +53,43 @@ Chart Builder Steps:
 6. SAVE CHART - Save with executive summary
 
 Provide clear, step-by-step guidance. Be encouraging and helpful.
+"""
+    elif is_date_range_request:
+        # Get current date range from chart_data if available
+        current_range = "Not set"
+        if chart_data and chart_data.get('series'):
+            try:
+                first_series = chart_data['series'][0]
+                if first_series.get('data'):
+                    dates = [d[0] for d in first_series['data'] if isinstance(d, list) and len(d) > 0]
+                    if dates:
+                        current_range = f"{dates[0]} to {dates[-1]}"
+            except:
+                pass
+        
+        context = f"""You are a data visualization expert helping users adjust the time period for their chart.
+
+DATASET: {dataset['name']}
+CURRENT DATE RANGE: {current_range}
+
+The user wants to change the time period. Analyze their request and provide the appropriate date range.
+
+Common requests:
+- "last year" → Set end to today, start to 1 year ago
+- "last 5 years" → Set end to today, start to 5 years ago
+- "2020 to 2023" → Set start to 2020-01-01, end to 2023-12-31
+- "recent data" → Set to last 2 years
+- "all data" → Use full available range
+
+You MUST respond with an adjust_date_range action.
+
+Example response:
+I'll adjust the chart to show {user_lower}.
+
+ACTIONS:
+[{{"type": "adjust_date_range", "value": {{"start": "2020-01-01", "end": "2023-12-31"}}, "label": "Change to 2020-2023"}}]
+
+Be specific about what date range you're setting.
 """
     elif is_data_selection:
         context = f"""You are a data visualization expert helping users select the right data indicators.

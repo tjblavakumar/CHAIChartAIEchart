@@ -11,23 +11,24 @@ ENV/
 dist/
 build/
 
-# Database
-*.db
-*.sqlite
-*.sqlite3
-
-# Storage and uploads
-backend/storage/uploads/
+# Database & Storage
 backend/storage/*.db
-backend/backend/
+backend/storage/*.sqlite
+backend/storage/*.sqlite3
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+backend/backend/storage/
 
 # Node
 node_modules/
+frontend/node_modules/
+frontend/build/
+frontend/dist/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-frontend/dist/
-frontend/build/
+.pnpm-debug.log*
+package-lock.json
 
 # IDE
 .vscode/
@@ -35,24 +36,31 @@ frontend/build/
 *.swp
 *.swo
 *~
-
-# OS
 .DS_Store
-Thumbs.db
 
-# Environment variables
+# Environment & Config
 .env
 .env.local
+backend/config.py
 
 # Logs
 *.log
 logs/
 
-# AWS credentials
-.aws/
-credentials
-config.py
+# OS
+Thumbs.db
+desktop.ini
+
+# Test & Sample Data
+*.csv
+*.xlsx
+*.xls
+!backend/storage/uploads/.gitkeep
+
+# Unused/Archive
+Unused/
 
 # Temporary files
 *.tmp
 *.bak
+*.cache

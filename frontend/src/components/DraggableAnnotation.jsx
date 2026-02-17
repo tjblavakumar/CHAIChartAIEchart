@@ -12,6 +12,7 @@ export default function DraggableAnnotation({ id, initialText = '', initialPosit
   const [fontSize, setFontSize] = useState(14);
   const [fontColor, setFontColor] = useState('#000000');
   const [bgColor, setBgColor] = useState('#fffbe6');
+  const [borderColor, setBorderColor] = useState('#faad14');
   const [isBold, setIsBold] = useState(false);
   const [isItalic, setIsItalic] = useState(false);
   const [isBullet, setIsBullet] = useState(false);
@@ -77,10 +78,10 @@ export default function DraggableAnnotation({ id, initialText = '', initialPosit
         left: pos.x,
         top: pos.y,
         backgroundColor: bgColor,
-        border: '2px solid #faad14',
+        border: `2px solid ${borderColor}`,
         borderRadius: 4,
         padding: 8,
-        boxShadow: isDragging ? '0 4px 12px rgba(250, 173, 20, 0.4)' : '0 2px 8px rgba(250, 173, 20, 0.3)',
+        boxShadow: isDragging ? `0 4px 12px ${borderColor}66` : `0 2px 8px ${borderColor}4D`,
         cursor: isDragging ? 'grabbing' : 'grab',
         zIndex: 1001,
         userSelect: 'none',
@@ -123,6 +124,13 @@ export default function DraggableAnnotation({ id, initialText = '', initialPosit
             onChange={(e) => setBgColor(e.target.value)}
             style={{ width: 30, height: 24, cursor: 'pointer', border: 'none' }}
             title="Background Color"
+          />
+          <input
+            type="color"
+            value={borderColor}
+            onChange={(e) => setBorderColor(e.target.value)}
+            style={{ width: 30, height: 24, cursor: 'pointer', border: 'none' }}
+            title="Border Color"
           />
           <button
             onClick={() => setIsBold(!isBold)}
